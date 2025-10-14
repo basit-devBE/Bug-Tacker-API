@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import DBConnect from './config/dbConfig.js';
 import morgan from 'morgan';
 import logger from './config/logger.js'
+import UserRouter from './routes/user.routes.js';
 dotenv.config();
 
 const app = express();
@@ -14,6 +15,10 @@ app.get('/', (req, res)=>{
 app.use(morgan('combined'));
 
 await DBConnect();
+
+app.use(express.json());
+
+app.use('/api/users',UserRouter)
 
 app.listen(PORT, ()=>{
     logger.info(`Server is running on port http://localhost:${PORT}`);
